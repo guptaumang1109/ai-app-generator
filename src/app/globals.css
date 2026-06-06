@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  /* Dynamic Background & Text Definitions linked to root state */
+  --color-bg-primary: var(--bg-primary);
+  --color-text-primary: var(--text-primary);
+  --color-border-primary: var(--border-primary);
+  --color-navbar-bg: var(--navbar-bg);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Hover Dot Grid Animation Utilities */
+  --animate-pan-background: pan 20s linear infinite;
+  @keyframes pan {
+    0% { background-position: 0px 0px; }
+    100% { background-position: 40px 40px; }
+  }
+
+  /* Slow Pulsing Glowing Orbs */
+  --animate-pulse-slow: pulse-slow 8s ease-in-out infinite;
+  @keyframes pulse-slow {
+    0%, 100% { transform: scale(1); opacity: 0.1; }
+    50% { transform: scale(1.1); opacity: 0.2; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Light Mode Defaults (Fallback) */
+:root {
+  --bg-primary: #ffffff;
+  --text-primary: #0f172a;
+  --border-primary: #e2e8f0;
+  --navbar-bg: rgba(255, 255, 255, 0.7);
+}
+
+/* Dark Mode Overrides */
+.dark {
+  --bg-primary: #050508;
+  --text-primary: #f8fafc;
+  --border-primary: #1e293b;
+  --navbar-bg: rgba(5, 5, 8, 0.6);
+}
+
+/* Hide scrollbars for scrollable tabs */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
 }
